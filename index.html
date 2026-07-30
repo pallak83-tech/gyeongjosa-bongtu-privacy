@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>개인정보처리방침 — 경조사봉투</title>
+<style>
+  :root {
+    --bg: #faf6ef;
+    --ink: #1f2421;
+    --muted: #4a4f4b;
+    --line: rgba(31, 36, 33, 0.14);
+    --accent: #1e6b4f;
+    --card: #fffdf8;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #171a18;
+      --ink: #faf6ef;
+      --muted: #a8a9a4;
+      --line: rgba(250, 246, 239, 0.16);
+      --accent: #569079;
+      --card: #1e211f;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    padding: 40px 20px 80px;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Apple SD Gothic Neo",
+                 "Noto Sans KR", "Malgun Gothic", sans-serif;
+    line-height: 1.75;
+    font-size: 16px;
+  }
+  main { max-width: 720px; margin: 0 auto; }
+  h1 { font-size: 1.75rem; margin: 0 0 6px; letter-spacing: -0.01em; }
+  .updated { color: var(--muted); font-size: 0.9rem; margin-bottom: 36px; }
+  h2 {
+    font-size: 1.15rem;
+    margin: 40px 0 12px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+  }
+  h2:first-of-type { border-top: none; padding-top: 0; }
+  p, li { color: var(--ink); }
+  ul { padding-left: 1.2em; }
+  li { margin-bottom: 8px; }
+  .lead {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 20px 22px;
+    margin: 0 0 32px;
+  }
+  .lead strong { color: var(--accent); }
+  table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: 0.95rem; }
+  th, td { border: 1px solid var(--line); padding: 10px 12px; text-align: left; vertical-align: top; }
+  th { background: var(--card); font-weight: 600; }
+  .table-wrap { overflow-x: auto; }
+  code {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 5px;
+    padding: 1px 6px;
+    font-size: 0.9em;
+  }
+  footer {
+    margin-top: 48px;
+    padding-top: 20px;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 0.9rem;
+  }
+</style>
+</head>
+<body>
+<main>
+  <h1>개인정보처리방침</h1>
+  <div class="updated">경조사봉투 (Gyeongjosa Bongtu) · 시행일 2026년 7월 31일</div>
+
+  <div class="lead">
+    <p style="margin:0"><strong>경조사봉투는 이용자의 개인정보를 수집하지 않습니다.</strong>
+    이 앱에는 인터넷 접근 권한(<code>android.permission.INTERNET</code>) 자체가 선언되어 있지 않습니다.
+    기술적으로 어떤 데이터도 외부로 전송할 수 없으며, 모든 기록은 이용자의 기기 안에서만
+    암호화되어 보관됩니다.</p>
+  </div>
+
+  <h2>1. 수집하는 개인정보</h2>
+  <p><strong>없습니다.</strong> 개발자는 이용자의 이름, 연락처, 금융정보, 기기 식별자, 위치,
+  사용 기록 등 어떠한 개인정보도 수집·저장·전송하지 않습니다. 회원가입이나 로그인 절차가 없으며,
+  분석 도구(Analytics)나 광고 SDK를 포함하고 있지 않습니다.</p>
+
+  <h2>2. 기기 안에 저장되는 정보</h2>
+  <p>이용자가 앱에 직접 입력하거나 저장을 승인한 아래 정보는 <strong>이용자의 기기 내부 저장소에만</strong>
+  기록되며 외부로 나가지 않습니다.</p>
+  <ul>
+    <li>인물 이름, 관계, 친밀도 등 이용자가 입력한 인물 정보</li>
+    <li>주고받은 경조사비 금액, 날짜, 경조사 종류, 메모</li>
+    <li>등록한 경조사 일정(일시·장소)</li>
+    <li>앱 잠금용 PIN의 해시값 (원문 PIN은 저장되지 않습니다)</li>
+  </ul>
+  <p>이 데이터베이스는 <strong>SQLCipher로 암호화</strong>되어 저장되며, 암호화 키는 Android
+  키스토어가 보호하는 영역(EncryptedSharedPreferences)에 보관됩니다.</p>
+
+  <h2>3. 권한을 사용하는 이유</h2>
+  <div class="table-wrap">
+  <table>
+    <thead>
+      <tr><th>권한</th><th>사용 목적</th><th>필수 여부</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>알림 접근<br><code>BIND_NOTIFICATION_LISTENER_SERVICE</code></td>
+        <td>은행·간편송금 앱의 <strong>입금 알림</strong>에서 보낸 사람 이름과 금액만 읽어
+            "경조사비로 기록할까요?"라고 물어보기 위해 사용합니다. 판독은 기기 안의 정규식으로만
+            이루어지며, 입금 알림 형식과 일치하지 않는 알림은 즉시 폐기됩니다.
+            읽은 알림 내용은 어디에도 전송되지 않고, 이용자가 저장을 선택한 항목만 기기에 남습니다.</td>
+        <td>선택<br>(끄면 수기 입력으로 동작)</td>
+      </tr>
+      <tr>
+        <td>알림 표시<br><code>POST_NOTIFICATIONS</code></td>
+        <td>경조사 일정 리마인더(D-3, D-1)와 입금 감지 알림을 띄우기 위해 사용합니다.</td>
+        <td>선택</td>
+      </tr>
+      <tr>
+        <td>카메라 / 사진</td>
+        <td>수기 장부를 촬영하거나 사진을 선택해 글자를 인식(OCR)하기 위해 사용합니다.
+            인식은 <strong>기기 안에서(온디바이스)</strong> 처리되며 사진이 서버로 전송되지 않습니다.
+            시스템 사진 선택 도구를 사용하므로 이용자가 고른 사진에만 접근합니다.</td>
+        <td>선택</td>
+      </tr>
+      <tr>
+        <td>연락처</td>
+        <td>이름을 직접 입력하는 대신 시스템 연락처 선택 화면에서 고를 때만 사용합니다.
+            이용자가 선택한 한 명의 이름만 앱에 전달되며, 연락처 전체를 읽지 않습니다.</td>
+        <td>선택</td>
+      </tr>
+    </tbody>
+  </table>
+  </div>
+  <p>위 권한은 모두 선택 사항이며, 하나도 허용하지 않아도 수기 입력만으로 앱의 기본 기능을
+  사용할 수 있습니다.</p>
+
+  <h2>4. 제3자 제공 및 위탁</h2>
+  <p>수집하는 개인정보가 없으므로 제3자에게 제공하거나 처리를 위탁하는 개인정보도 없습니다.
+  앱에 포함된 문자 인식 기능은 Google ML Kit의 온디바이스 모델을 사용하며, 이 과정에서
+  이미지나 인식 결과가 외부로 전송되지 않습니다.</p>
+
+  <h2>5. 결제 정보</h2>
+  <p>유료 기능(평생 이용권) 결제는 <strong>Google Play 결제 시스템</strong>을 통해 이루어집니다.
+  카드번호 등 결제 수단 정보는 Google이 처리하며 개발자는 이를 수집하거나 열람할 수 없습니다.
+  결제 관련 정보의 처리는 Google Play의 개인정보처리방침을 따릅니다.</p>
+
+  <h2>6. 데이터 보관과 파기</h2>
+  <p>모든 데이터는 이용자의 기기에만 존재합니다. 앱을 삭제하면 앱이 만든 데이터베이스와
+  설정이 함께 삭제됩니다. 앱 안의 백업 기능으로 만든 파일은 이용자가 직접 지정한 위치에
+  저장되며, 그 파일의 보관과 파기는 이용자가 관리합니다. 백업 파일 역시 이용자가 정한
+  비밀번호로 암호화되고, 이 비밀번호는 기기에 저장되지 않습니다.</p>
+
+  <h2>7. 이용자의 권리</h2>
+  <p>모든 데이터가 이용자의 기기에 있으므로 이용자는 언제든 앱 안에서 기록을 직접 열람·수정·삭제할
+  수 있습니다. 또한 엑셀(xlsx)·CSV 형식으로 전체 데이터를 내보내 가져갈 수 있습니다.
+  개발자는 이용자의 데이터에 접근할 수 없으므로, 별도의 열람·정정·삭제 요청 절차가 필요하지 않습니다.</p>
+
+  <h2>8. 아동의 개인정보</h2>
+  <p>이 앱은 만 14세 미만 아동을 대상으로 하지 않으며, 아동을 포함한 누구의 개인정보도
+  수집하지 않습니다.</p>
+
+  <h2>9. 방침의 변경</h2>
+  <p>이 방침이 변경되는 경우 앱 업데이트와 이 페이지를 통해 변경 내용과 시행일을 알립니다.</p>
+
+  <h2>10. 문의</h2>
+  <p>개인정보 처리에 관한 문의는 아래로 연락해 주세요.</p>
+  <ul>
+    <li>이메일: <a href="mailto:pallak83@gmail.com">pallak83@gmail.com</a></li>
+  </ul>
+
+  <footer>
+    경조사봉투 · 최종 수정일 2026년 7월 31일
+  </footer>
+</main>
+</body>
+</html>
